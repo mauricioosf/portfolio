@@ -1134,7 +1134,9 @@ class Component extends DCLogic {
     const sort = this.state.sort;
     const filtered = PROJECTS
       .filter(v => cat === 'all' || v.cat === cat)
-      .sort((a, b) => sort === 'newest' ? b.year - a.year : a.year - b.year);
+      .sort((a, b) => b.year - a.year);
+    // "Antigos" é o inverso exato de "Recentes", inclusive entre projetos do mesmo ano.
+    if (sort !== 'newest') filtered.reverse();
 
     const gridLastRow = filtered.length % gridCols;
     const gridFirstOrphan = gridLastRow ? filtered.length - gridLastRow : -1;
