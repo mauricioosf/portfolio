@@ -171,13 +171,17 @@
       <sc-for list="{{ videos }}" as="v" hint-placeholder-count="6">
         <div onClick="{{ v.open }}" tabindex="0" role="button" data-kb="" aria-label="{{ v.title }}" onFocus="{{ v.hover }}" onBlur="{{ leave }}" onMouseEnter="{{ v.hover }}" onMouseLeave="{{ leave }}" style="{{ v.cellStyle }}">
           <div style="position:relative;aspect-ratio:16/9;overflow:hidden;background:#141416;border-radius:2px;clip-path:inset(0 round 2px);">
+            <sc-if value="{{ v.vertical }}" hint-placeholder-val="{{ false }}">
+              <!-- Vídeo em pé: a própria capa, desfocada, preenche as laterais do card. -->
+              <img src="{{ v.posterSmall }}" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;filter:blur(22px) brightness(0.5);transform:scale(1.25);"></img>
+            </sc-if>
             <div style="{{ v.imgStyle }}">
-              <image-slot id="{{ v.posterId }}" alt="{{ v.title }}" src="{{ v.posterSmall }}" fallback-src="{{ v.poster }}" shape="rect" fit="cover" placeholder="{{ t.dropPoster }}" style="width:100%;height:100%;"></image-slot>
+              <image-slot id="{{ v.posterId }}" alt="{{ v.title }}" src="{{ v.posterSmall }}" fallback-src="{{ v.poster }}" shape="rect" fit="{{ v.posterFit }}" placeholder="{{ t.dropPoster }}" style="width:100%;height:100%;"></image-slot>
             </div>
             <!-- Prévia fora do bloco que faz o zoom: já na escala final e parada, aparece com um fade do
                  mesmo tempo do zoom. Vídeo dentro de um transform animado treme (o Chrome arredonda cada quadro). -->
             <sc-if value="{{ v.showPreview }}" hint-placeholder-val="{{ false }}">
-              <video src="{{ v.preview }}" autoplay="" muted="" loop="" playsinline="" preload="auto" aria-hidden="true" onLoadStart="{{ previewMute }}" onLoadedMetadata="{{ previewMute }}" onPlaying="{{ previewShow }}" onError="{{ v.previewFail }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.05);opacity:0;transition:opacity .6s ease;"></video>
+              <video src="{{ v.preview }}" autoplay="" muted="" loop="" playsinline="" preload="auto" aria-hidden="true" onLoadStart="{{ previewMute }}" onLoadedMetadata="{{ previewMute }}" onPlaying="{{ previewShow }}" onError="{{ v.previewFail }}" style="{{ v.previewStyle }}"></video>
             </sc-if>
             <div style="{{ v.playStyle }}">
               <div style="{{ v.playTriStyle }}"></div>
@@ -537,7 +541,8 @@
         </button>
         </sc-if>
       </div>
-      <div style="position:relative;aspect-ratio:16/9;background:#141416;overflow:hidden;margin-bottom:64px;">
+      <div style="{{ sel.bodyStyle }}">
+      <div style="{{ sel.playerStyle }}">
         <sc-if value="{{ sel.playing }}" hint-placeholder-val="{{ false }}">
           <iframe src="{{ sel.embed }}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen="" style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>
         </sc-if>
@@ -552,12 +557,12 @@
           </div>
         </sc-if>
       </div>
-      <div style="{{ detailGridStyle }}">
-        <div>
+      <div style="{{ sel.gridStyle }}">
+        <div style="{{ sel.aboutBoxStyle }}">
           <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#D9A441;margin-bottom:22px;">{{ t.projectAbout }}</div>
           {{ sel.descEl }}
         </div>
-        <div>
+        <div style="{{ sel.fichaBoxStyle }}">
           <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#D9A441;padding-bottom:16px;border-bottom:1px solid rgba(236,231,222,0.14);margin-bottom:6px;">{{ t.fichaLabel }}</div>
           <sc-for list="{{ sel.fichaRows }}" as="row" hint-placeholder-count="6">
             <div style="display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid rgba(236,231,222,0.07);">
@@ -566,6 +571,7 @@
             </div>
           </sc-for>
         </div>
+      </div>
       </div>
       <sc-if value="{{ hasPrevNext }}" hint-placeholder-val="{{ false }}">
       <div style="{{ pnRowStyle }}">
@@ -1139,10 +1145,14 @@ class Component extends DCLogic {
     const reduceMotion = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const previewFailed = this.state.previewFailed || {};
     const previewFor = (v) => (v.preview && String(v.preview).trim()) || '';
+    // Vídeo em pé sem capa própria: o card mostra o quadro automático inteiro, com fundo desfocado.
+    const vertCard = (v) => !!v.vertical && (!v.thumb || v.thumb === 'auto');
     const videos = filtered
       .map((v, i) => ({
         playStyle: playStyle(hovered === v.id), playTriStyle: playTriStyle(hovered === v.id),
         preview: previewFor(v),
+        vertical: vertCard(v), posterFit: vertCard(v) ? 'contain' : 'cover',
+        previewStyle: 'position:absolute;inset:0;width:100%;height:100%;object-fit:' + (vertCard(v) ? 'contain' : 'cover') + ';display:block;transform:scale(1.05);opacity:0;transition:opacity .6s ease;',
         showPreview: !mob && !reduceMotion && hovered === v.id && !!previewFor(v) && !previewFailed[v.id],
         previewFail: () => this.setState(s => ({ previewFailed: Object.assign({}, s.previewFailed, { [v.id]: true }) })),
         cellStyle: 'cursor:pointer;animation:fadeUp .6s ease both;' + (mob ? '' : 'grid-column:' + (i === gridFirstOrphan ? (gridCols - gridLastRow + 1) + ' / ' : '') + 'span 2;'),
@@ -1205,6 +1215,18 @@ class Component extends DCLogic {
     const aboutLinkStyle = 'cursor:pointer;font-size:' + navFont + ';letter-spacing:0.4px;transition:color .2s;color:' + aboutColorFinal + ';';
     const langBtnStyle = 'cursor:pointer;background:transparent;font-family:\'Space Mono\',monospace;font-size:' + (mob ? '11px' : '13px') + ';letter-spacing:1px;padding:' + (mob ? '6px 10px' : '8px 14px') + ';border-radius:2px;transition:border-color .2s,color .2s;border:1px solid ' + (nh === 'lang' ? amber : 'rgba(236,231,222,0.18)') + ';color:' + (nh === 'lang' ? amber : '#ECE7DE') + ';';
 
+    // Vídeo em pé: no computador o player fica à esquerda, na altura da tela, com texto e ficha ao lado;
+    // no celular ele ocupa a largura, em pé.
+    const detailLayout = (vert) => ({
+      bodyStyle: vert && !mob ? 'display:flex;gap:64px;align-items:flex-start;' : 'display:block;',
+      playerStyle: 'position:relative;background:#141416;overflow:hidden;' + (!vert ? 'aspect-ratio:16/9;margin-bottom:64px;'
+        : mob ? 'aspect-ratio:9/16;width:100%;max-width:calc(80vh * 9 / 16);margin:0 auto 48px;'
+        : 'aspect-ratio:9/16;height:min(calc(100vh - 240px),760px);min-height:420px;flex:0 0 auto;'),
+      gridStyle: vert && !mob ? 'display:grid;grid-template-columns:1fr;gap:52px;flex:1;min-width:0;' : detailGridStyle,
+      aboutBoxStyle: vert ? 'order:2;' : '',
+      fichaBoxStyle: vert ? 'order:1;' : '',
+    });
+
     const s = this.state.selected;
     let sel;
     if (s) {
@@ -1216,12 +1238,13 @@ class Component extends DCLogic {
         catLabel: catLabelOne(s.cat), accent: catAccent(s.cat),
         client: s.client, role: s.role[L], tools: s.tools,
         metaLine: catLabelOne(s.cat) + '  \u00b7  ' + s.year + '  \u00b7  ' + s.duration,
-        poster: thumbFor(s, GWS, BHOST),
+        poster: s.vertical ? thumbFor(Object.assign({}, s, { thumb: 'auto' }), GWS, BHOST) : thumbFor(s, GWS, BHOST),
         embed: pv.embed ? pv.embed + (pv.embed.indexOf('?') > -1 ? '&' : '?') + pv.autoplayParam : '',
         hasVideo: !!pv.embed,
         playing: playing,
         showPoster: !playing,
       };
+      Object.assign(sel, detailLayout(!!s.vertical));
       sel.fichaRows = [
         { k: t.fCategory, v: sel.catLabel },
         { k: t.fYear, v: '' + s.year },
@@ -1233,7 +1256,7 @@ class Component extends DCLogic {
         return { k: r.k, vEl: inlineEl(r.v) };
       });
     } else {
-      sel = { posterId: '', year: '', duration: '', title: '', desc: '', descEl: null, catLabel: '', accent: '#D9A441', poster: '', client: '', role: '', tools: '', metaLine: '', fichaRows: [], embed: '', hasVideo: false, playing: false, showPoster: false };
+      sel = Object.assign({ posterId: '', year: '', duration: '', title: '', desc: '', descEl: null, catLabel: '', accent: '#D9A441', poster: '', client: '', role: '', tools: '', metaLine: '', fichaRows: [], embed: '', hasVideo: false, playing: false, showPoster: false }, detailLayout(false));
     }
 
     // prev / next within current filtered+sorted list (cycles)
