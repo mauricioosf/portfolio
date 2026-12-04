@@ -30,7 +30,7 @@ O QUE TEM NESTA PASTA
   Ou direto no videos.json (o lápis ✎ do GitHub). Cada projeto tem:
        "id"       → apelido único, minúsculo e sem espaços (vira o link
                     do projeto: .../portfolio/<id>/)
-       "cat"      → fauna | agro | social | doc | curta
+       "cat"      → fauna | agro | social | doc | curta | vertical
        "year"     → o ano
        "duration" → ex: "03:20"
        "client"   → cliente
@@ -45,7 +45,7 @@ O QUE TEM NESTA PASTA
   título amarelo de seção.
 
   Categorias: Fauna (fauna), Agrosustentável (agro), Impacto Social
-  (social), Documentários (doc) e Curtas (curta). Só aparecem no site
+  (social), Documentários (doc), Curtas (curta) e Verticais (vertical). Só aparecem no site
   as categorias que têm pelo menos um projeto.
 
 ====================================================================

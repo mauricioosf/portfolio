@@ -3,7 +3,7 @@
   "whatsapp": "5521996697004",
   "linkedin": "https://www.linkedin.com/in/mauricioosf/",
   "bunnyHost": "vz-892d060b-7a1.b-cdn.net",
-  "_ajuda": "Adicione ou edite os videos pelo painel (painel-admin-0504.html) e baixe este arquivo novamente. 'cat' aceita: fauna, agro, social, doc, curta. Cole o link do player do Bunny Stream no campo de video.",
+  "_ajuda": "Adicione ou edite os videos pelo painel (painel-admin-0504.html) e baixe este arquivo novamente. 'cat' aceita: fauna, agro, social, doc, curta, vertical. Vídeos em pé levam \"vertical\": true. Cole o link do player do Bunny Stream no campo de video.",
   "about": {
     "name": "Mauricio Ferreira",
     "portrait": "images/foto-mauricio.webp",
@@ -350,6 +350,30 @@
     ]
   },
   "projects": [
+    {
+      "id": "treinamento-da-brigada-de-incendio",
+      "cat": "vertical",
+      "year": 2023,
+      "duration": "01:38",
+      "client": "Grupo Cataratas",
+      "tools": "Premiere Pro",
+      "video": "https://player.mediadelivery.net/play/698884/fac39412-b203-4fc9-87d3-b3a65a584a95",
+      "thumb": "images/treinamento-da-brigada-de-incendio.webp",
+      "preview": "previews/treinamento-da-brigada-de-incendio.mp4",
+      "vertical": true,
+      "role": {
+        "pt": "Captação e Montagem",
+        "en": "Filming and Editing"
+      },
+      "title": {
+        "pt": "Treinamento da Brigada de Incêndio",
+        "en": "Fire Brigade Training"
+      },
+      "desc": {
+        "pt": "Todos os anos, a Brigada Voluntária de Incêndio do Grupo Cataratas passa por treinamentos teóricos e práticos para atuar em situações de emergência e prestar o primeiro atendimento nos parques e unidades do grupo, onde a segurança de colaboradores e visitantes vem em primeiro lugar.\n\nFiz a captação e a montagem deste vídeo vertical para o Instagram de carreiras do grupo, registrando o treinamento prático de 2023. A ideia foi mostrar de perto o preparo dos brigadistas e valorizar quem se dedica, de forma voluntária, a cuidar dos outros, com um ritmo pensado para a tela do celular.",
+        "en": "Every year, Grupo Cataratas' Volunteer Fire Brigade goes through theoretical and hands-on training to respond to emergencies and provide first aid across the group's parks and sites, where the safety of employees and visitors comes first.\n\nI filmed and edited this vertical video for the group's careers Instagram, capturing the 2023 hands-on training. The idea was to show the brigade members' preparation up close and highlight people who volunteer to look after others, with a pace designed for the phone screen."
+      }
+    },
     {
       "id": "inauguracao-da-nova-fabrica-jucai",
       "cat": "agro",
