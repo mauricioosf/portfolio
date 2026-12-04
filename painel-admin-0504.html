@@ -496,7 +496,7 @@ class Component extends DCLogic {
     return {
       id: p.id || '', cat: p.cat || 'fauna', year: '' + (p.year || ''),
       duration: p.duration || '', client: p.client || '', tools: p.tools || '',
-      video: p.video || '', thumb: p.thumb || 'auto', preview: p.preview || '', vertical: !!p.vertical,
+      video: p.video || '', thumb: p.thumb || 'auto', preview: p.preview || '', vertical: !!p.vertical, playerThumb: p.playerThumb || '',
       title_pt: (p.title && p.title.pt) || '', title_en: (p.title && p.title.en) || '',
       desc_pt: (p.desc && p.desc.pt) || '', desc_en: (p.desc && p.desc.en) || '',
       role_pt: (p.role && p.role.pt) || '', role_en: (p.role && p.role.en) || '',
@@ -517,7 +517,7 @@ class Component extends DCLogic {
       role: { pt: f.role_pt || '', en: f.role_en || f.role_pt || '' },
       title: { pt: f.title_pt || '', en: f.title_en || f.title_pt || '' },
       desc: { pt: f.desc_pt || '', en: f.desc_en || f.desc_pt || '' },
-    }, preview ? { preview } : {}, (f.vertical || f.cat === 'vertical') ? { vertical: true } : {});
+    }, preview ? { preview } : {}, (f.vertical || f.cat === 'vertical') ? { vertical: true } : {}, f.playerThumb ? { playerThumb: f.playerThumb } : {});
   }
 
   renderVals() {

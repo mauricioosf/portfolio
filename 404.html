@@ -1239,7 +1239,7 @@ class Component extends DCLogic {
         catLabel: catLabelOne(s.cat), accent: catAccent(s.cat),
         client: s.client, role: s.role[L], tools: s.tools,
         metaLine: catLabelOne(s.cat) + '  \u00b7  ' + s.year + '  \u00b7  ' + s.duration,
-        poster: s.vertical ? thumbFor(Object.assign({}, s, { thumb: 'auto' }), GWS, BHOST) : thumbFor(s, GWS, BHOST),
+        poster: s.playerThumb || (s.vertical ? thumbFor(Object.assign({}, s, { thumb: 'auto' }), GWS, BHOST) : thumbFor(s, GWS, BHOST)),
         embed: pv.embed ? pv.embed + (pv.embed.indexOf('?') > -1 ? '&' : '?') + pv.autoplayParam : '',
         hasVideo: !!pv.embed,
         playing: playing,
